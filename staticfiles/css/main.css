@@ -1141,7 +1141,8 @@ body.offcanvas-open {
 
 .hero-brand-line-2 {
   display: block;
-  margin-left: 80px; /* Perfectly aligns with the start of 'Hunainath' text, exactly past the emblem width + gap */
+  margin-left: 80px;
+  /* Perfectly aligns with the start of 'Hunainath' text, exactly past the emblem width + gap */
 }
 
 .brand-text-academy {
@@ -1951,6 +1952,15 @@ body.offcanvas-open {
   color: #E2E8F0;
 }
 
+@keyframes ft-border-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
 .footer-custom::before {
   content: '';
   position: absolute;
@@ -1958,7 +1968,9 @@ body.offcanvas-open {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #F59E0B, #FDE047, #F59E0B, transparent);
+  background: linear-gradient(90deg, transparent, #F59E0B, #FDE047, #3B82F6, #F59E0B, transparent);
+  background-size: 200% 100%;
+  animation: ft-border-shimmer 6s linear infinite;
 }
 
 /* 360-Degree Rotating Social Media Icons in Footer */
@@ -1985,7 +1997,8 @@ body.offcanvas-open {
   text-decoration: none !important;
 }
 
-.social-spin-btn:hover {
+.social-spin-btn:hover,
+.social-spin-btn:active {
   transform: rotate(360deg) scale(1.2);
   color: #FFFFFF !important;
 }
@@ -2291,11 +2304,13 @@ body.offcanvas-open {
     font-size: 1.75rem !important;
     line-height: 1.25 !important;
   }
+
   .hero-lead-text {
     font-size: 1.45rem !important;
     line-height: 1.3 !important;
     margin-bottom: 8px !important;
   }
+
   .hero-school-name {
     font-size: 1.85rem !important;
     line-height: 1.2 !important;
@@ -2449,7 +2464,7 @@ body.offcanvas-open {
    Unified Page Header Banner (Matching Home Page Hero Yellow & Blue Mixture)
    ============================================================================== */
 .page-header-banner {
-  background: linear-gradient(105deg, #D97706 0%, #B45309 18%, #1D4ED8 65%, #1E3A8A 100%);
+  background: linear-gradient(115deg, #F59E0B 0%, #D97706 18%, #1E3A8A 58%, #2563EB 100%);
   color: #ffffff;
   border-bottom: 4px solid #F59E0B;
   position: relative;
@@ -2480,6 +2495,11 @@ body.offcanvas-open {
   background: radial-gradient(circle, rgba(37, 99, 235, 0.5) 0%, rgba(30, 58, 138, 0.25) 45%, transparent 65%);
   border-radius: 50%;
   pointer-events: none;
+}
+
+.page-header-banner > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .page-header-banner h1,
@@ -2513,9 +2533,15 @@ body.offcanvas-open {
 
 @media (max-width: 768px) {
   .page-header-banner {
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-    background: linear-gradient(155deg, #1C1303 0%, #0F172A 50%, #15337C 100%) !important;
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 20%, #1E3A8A 62%, #2563EB 100%) !important;
+  }
+  .page-header-banner::before,
+  .page-header-banner::after {
+    width: 220px;
+    height: 220px;
+    opacity: 0.45;
   }
 
   .page-header-banner::before {
@@ -2526,7 +2552,12 @@ body.offcanvas-open {
     background: radial-gradient(circle, rgba(245, 158, 11, 0.48) 0%, rgba(217, 119, 6, 0.22) 50%, transparent 70%);
   }
 
-  .page-header-banner h1,
+  .page-header-banner > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.page-header-banner h1,
   .page-header-banner .display-5 {
     font-size: 1.75rem !important;
     line-height: 1.25 !important;
@@ -2553,7 +2584,12 @@ body.offcanvas-open {
     padding-bottom: 1.6rem !important;
   }
 
-  .page-header-banner h1,
+  .page-header-banner > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.page-header-banner h1,
   .page-header-banner .display-5 {
     font-size: 1.5rem !important;
     margin-bottom: 0.5rem !important;
@@ -2962,10 +2998,37 @@ body.offcanvas-open {
   box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.22) !important;
 }
 
-/* Footer Content Block (Seamless, natural typography without boxed card wrappers) */
+/* Footer Content Block (Seamless, natural typography with smooth entrance) */
+@keyframes ft-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .footer-content-block {
   position: relative;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  animation: ft-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.footer-content-block a {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.footer-content-block ul a:hover {
+  transform: translateX(5px);
+}
+
+@media (max-width: 767.98px) {
+  .footer-custom {
+    padding-bottom: 5rem !important;
+  }
 }
 
 .footer-content-block h6 {
@@ -3059,39 +3122,51 @@ body.offcanvas-open {
   max-height: 180px;
 }
 
-/* Smooth organic flowing parallax animations */
+/* Modern Aurora Silk Ribbon Wave Animation */
 .silk-parallax>use {
-  animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+  animation: aurora-wave-float 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 .silk-parallax>use:nth-child(1) {
-  animation-delay: -2s;
+  animation-delay: 0s;
   animation-duration: 9s;
 }
 
 .silk-parallax>use:nth-child(2) {
   animation-delay: -3s;
-  animation-duration: 13s;
+  animation-duration: 12s;
 }
 
 .silk-parallax>use:nth-child(3) {
-  animation-delay: -4s;
-  animation-duration: 17s;
+  animation-delay: -5s;
+  animation-duration: 16s;
 }
 
 .silk-parallax>use:nth-child(4) {
-  animation-delay: -5s;
-  animation-duration: 23s;
+  animation-delay: -7s;
+  animation-duration: 20s;
 }
 
-@keyframes move-forever {
+@keyframes aurora-wave-float {
   0% {
-    transform: translate3d(-90px, 0, 0);
+    transform: translate3d(-45px, 6px, 0) scaleY(0.96);
   }
-
+  50% {
+    transform: translate3d(0px, -6px, 0) scaleY(1.04);
+  }
   100% {
-    transform: translate3d(85px, 0, 0);
+    transform: translate3d(45px, 4px, 0) scaleY(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .silk-parallax>use,
+  .ft-glow-blue,
+  .ft-glow-gold,
+  .footer-content-block {
+    animation: none !important;
   }
 }
 
