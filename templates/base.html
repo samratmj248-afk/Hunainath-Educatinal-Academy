@@ -13,28 +13,15 @@
         content="Hunainath Educational Academy, Shree Hunainath Academy, Shuklaphanta school, Garjamuni Kanchanpur, Nepal school admissions, BLE coaching, Sudurpashchim academy, Nursery to Grade 8">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-    <!-- Instant Inline State: Hide Enable Notification button if already granted -->
+    <!-- Instant Inline State: Hide Enable Notification button if already granted or previously enabled -->
     <script>
-        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-            document.documentElement.classList.add('notifications-granted');
-        }
-    </script>
-    <script>
-        // Ensure browser never serves stale cached versions of the page or styles
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function (registrations) {
-                for (var reg of registrations) {
-                    reg.unregister();
+        (function() {
+            try {
+                if ((typeof Notification !== 'undefined' && Notification.permission === 'granted') || localStorage.getItem('notifications_enabled') === 'true') {
+                    document.documentElement.classList.add('notifications-granted');
                 }
-            });
-            if ('caches' in window) {
-                caches.keys().then(function(names) {
-                    for (var name of names) {
-                        caches.delete(name);
-                    }
-                });
-            }
-        }
+            } catch(e) {}
+        })();
     </script>
 
     <!-- Open Graph / Facebook -->
@@ -904,7 +891,7 @@
                     <i class="fas fa-mobile-screen-button text-primary"></i>
                     <span>Install App</span>
                 </button>
-                <button type="button" class="btn btn-drawer-notification w-100 mb-2 py-2 fw-bold"
+                <button type="button" id="drawerNotificationBtn" class="btn btn-drawer-notification w-100 mb-2 py-2 fw-bold"
                     onclick="togglePushNotifications()">
                     <i class="fas fa-bell me-2 text-warning"></i> Enable Notifications
                 </button>

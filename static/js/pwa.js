@@ -330,10 +330,17 @@ async function checkPushSubscriptionState() {
         });
 
         // Hide "Stay Notified Instantly" promo card and mobile drawer notification button if notifications are enabled
-        const isNotifEnabled = (typeof Notification !== 'undefined' && Notification.permission === 'granted') || !!sub;
+        const isNotifEnabled = (typeof Notification !== 'undefined' && Notification.permission === 'granted') || !!sub || localStorage.getItem('notifications_enabled') === 'true';
+        if (isNotifEnabled) {
+            try {
+                localStorage.setItem('notifications_enabled', 'true');
+            } catch(e) {}
+            document.documentElement.classList.add('notifications-granted');
+        }
         document.querySelectorAll('.notification-promo-card, #noticePushAlertCard, .btn-drawer-notification, #drawerNotificationBtn').forEach(card => {
             if (isNotifEnabled) {
-                card.style.display = 'none';
+                card.style.setProperty('display', 'none', 'important');
+                try { card.remove(); } catch(e) {}
             } else {
                 card.style.display = '';
             }
@@ -427,6 +434,9 @@ window.performPushSubscription = async function () {
             }
 
             // Immediately mark document and hide the enable button
+            try {
+                localStorage.setItem('notifications_enabled', 'true');
+            } catch(e) {}
             document.documentElement.classList.add('notifications-granted');
             document.querySelectorAll('.btn-drawer-notification, #drawerNotificationBtn').forEach(el => {
                 el.style.setProperty('display', 'none', 'important');
