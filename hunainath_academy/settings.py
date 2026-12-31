@@ -28,7 +28,7 @@ DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
 # Allowed Hosts with support for comma-separated env values and ngrok wildcards
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,.ngrok-free.app,.ngrok-free.dev").split(",")
+    for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,.ngrok-free.app,.ngrok-free.dev,.vercel.app").split(",")
     if h.strip()
 ]
 # Only allow wildcard in development when explicitly set and not in production
