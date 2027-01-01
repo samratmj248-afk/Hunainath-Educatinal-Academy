@@ -114,7 +114,8 @@ ASGI_APPLICATION = "hunainath_academy.asgi.application"
 # ------------------------------------------------------------------------------
 # DATABASE CONFIGURATION (Dynamic: SQLite Local, Postgres Production)
 # ------------------------------------------------------------------------------
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
+_default_sqlite = "sqlite:////tmp/db.sqlite3" if os.getenv("VERCEL") else f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+DATABASE_URL = os.getenv("DATABASE_URL", _default_sqlite)
 
 DATABASES = {
     "default": dj_database_url.config(
