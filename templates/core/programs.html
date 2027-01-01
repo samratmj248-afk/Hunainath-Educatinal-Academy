@@ -33,7 +33,7 @@
                         {% if prog.image %}
                         <img src="{{ prog.image.url }}" alt="{{ prog.title }}" class="program-card-img" loading="lazy">
                         {% else %}
-                        <img src="/media/gallery/sports_race.jpg" alt="{{ prog.title }}" class="program-card-img" loading="lazy">
+                        <img src="/static/images/gallery/{% if forloop.counter == 1 %}ecd_montessori_students.jpg{% elif forloop.counter == 2 %}campus_teachers_and_students.jpg{% else %}students_outdoor_environment_day.jpg{% endif %}" alt="{{ prog.title }}" class="program-card-img" loading="lazy">
                         {% endif %}
                         <div class="program-card-overlay"></div>
                         <span class="program-badge" title="{{ prog.get_level_display }}">{{ prog.get_level_display }}</span>
