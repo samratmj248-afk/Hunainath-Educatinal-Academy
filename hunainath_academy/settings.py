@@ -114,7 +114,8 @@ ASGI_APPLICATION = "hunainath_academy.asgi.application"
 # ------------------------------------------------------------------------------
 # DATABASE CONFIGURATION (Dynamic: SQLite Local, Postgres Production)
 # ------------------------------------------------------------------------------
-_default_sqlite = "sqlite:////tmp/db.sqlite3" if os.getenv("VERCEL") else f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+_is_readonly = bool(os.getenv("VERCEL") or not os.access(BASE_DIR, os.W_OK))
+_default_sqlite = "sqlite:////tmp/db.sqlite3" if _is_readonly else f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
 DATABASE_URL = os.getenv("DATABASE_URL", _default_sqlite)
 
 DATABASES = {

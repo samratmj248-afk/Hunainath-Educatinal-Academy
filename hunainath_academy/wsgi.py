@@ -13,7 +13,7 @@ from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'hunainath_academy.settings')
 
-if os.getenv('VERCEL') and not os.getenv('DATABASE_URL') and not os.path.exists('/tmp/db.sqlite3'):
+if (os.getenv('VERCEL') or not os.access(os.path.dirname(os.path.abspath(__file__)), os.W_OK)) and not os.getenv('DATABASE_URL') and not os.path.exists('/tmp/db.sqlite3'):
     import django
     from django.core.management import call_command
     django.setup()
