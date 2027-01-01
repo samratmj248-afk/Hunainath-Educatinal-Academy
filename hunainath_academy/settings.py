@@ -198,6 +198,8 @@ CSRF_COOKIE_HTTPONLY = False  # Allows modern AJAX/PWA fetch clients to read CSR
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 86400 * 7  # 7 days
+if os.getenv("VERCEL") and not os.getenv("DATABASE_URL"):
+    SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 
 # Request and file size limits (DoS mitigation: 10MB max upload)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
