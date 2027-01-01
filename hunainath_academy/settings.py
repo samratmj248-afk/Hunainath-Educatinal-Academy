@@ -23,14 +23,21 @@ SECRET_KEY = os.getenv(
     "django-insecure-hunainath-academy-super-secure-key-2026-production-xyz",
 )
 
-DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
+_default_debug = "False" if os.getenv("VERCEL") else "True"
+DEBUG = os.getenv("DEBUG", _default_debug).lower() in ("true", "1", "yes")
 
-# Allowed Hosts with support for comma-separated env values and ngrok wildcards
+# Allowed Hosts with support for comma-separated env values and ngrok/Vercel/custom domains
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,0.0.0.0,.ngrok-free.app,.ngrok-free.dev,.vercel.app").split(",")
+    for h in os.getenv(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1,0.0.0.0,.ngrok-free.app,.ngrok-free.dev,.vercel.app,hunainatheducationalacademy.edu.np,www.hunainatheducationalacademy.edu.np",
+    ).split(",")
     if h.strip()
 ]
+for _host in ("hunainatheducationalacademy.edu.np", "www.hunainatheducationalacademy.edu.np"):
+    if _host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host)
 # Only allow wildcard in development when explicitly set and not in production
 if not ALLOWED_HOSTS:
     ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
@@ -53,6 +60,9 @@ _always_trusted = [
     "https://*.ngrok-free.dev",
     "https://*.ngrok.io",
     "https://*.ngrok.app",
+    "https://*.vercel.app",
+    "https://hunainatheducationalacademy.edu.np",
+    "https://www.hunainatheducationalacademy.edu.np",
 ]
 for _t in _always_trusted:
     if _t not in CSRF_TRUSTED_ORIGINS:
@@ -194,6 +204,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "True").lower() in ("true", "1")
     SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "True").lower() in ("true", "1")
     CSRF_COOKIE_SECURE = os.getenv("CSRF_COOKIE_SECURE", "True").lower() in ("true", "1")
