@@ -104,16 +104,16 @@
 
     <!-- 1. TOP BREAKING NOTICES TICKER BAR -->
     {% if urgent_tickers %}
-    <div class="top-ticker-bar">
+    <div class="top-ticker-bar" id="top-notice-banner">
         <div class="container-fluid px-lg-5">
-            <div class="ticker-inner-flex">
+            <div class="ticker-inner-flex d-flex align-items-center justify-content-between">
                 <div class="ticker-badge-col">
                     <span class="ticker-badge">
                         <span class="ticker-pulse"></span>
                         <span>NOTICE</span>
                     </span>
                 </div>
-                <div class="ticker-marquee-wrap">
+                <div class="ticker-marquee-wrap flex-grow-1">
                     <div class="ticker-marquee-content">
                         {% for ticker in urgent_tickers %}
                         <a href="{% url 'notice_detail' ticker.slug %}" class="ticker-item">
@@ -123,9 +123,35 @@
                         {% endfor %}
                     </div>
                 </div>
+                <button type="button" id="close-notice-banner" aria-label="Close notice banner"
+                    style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: 12px; cursor: pointer; font-size: 1rem; line-height: 1; transition: background 0.2s ease;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                    &times;
+                </button>
             </div>
         </div>
     </div>
+    <script>
+        (function() {
+            var banner = document.getElementById('top-notice-banner');
+            var closeBtn = document.getElementById('close-notice-banner');
+            if (!banner) return;
+            try {
+                if (sessionStorage.getItem('hunainath_notice_dismissed') === 'true') {
+                    banner.style.display = 'none';
+                }
+            } catch (e) {}
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function() {
+                    banner.style.display = 'none';
+                    try {
+                        sessionStorage.setItem('hunainath_notice_dismissed', 'true');
+                    } catch (e) {}
+                });
+            }
+        })();
+    </script>
     {% endif %}
 
     <!-- 2. STICKY NAVBAR -->
