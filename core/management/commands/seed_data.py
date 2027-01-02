@@ -309,34 +309,4 @@ class Command(BaseCommand):
             )
         self.stdout.write(self.style.SUCCESS("Testimonials seeded."))
 
-        # 7. Sample Admission Application & Inquiries (for live dashboard metrics)
-        if not AdmissionApplication.objects.exists():
-            AdmissionApplication.objects.create(
-                student_name="Aayush Joshi",
-                date_of_birth=date(2013, 5, 14),
-                gender="MALE",
-                grade_applying_for="Grade 6",
-                previous_school="Garjamani Basic School",
-                previous_gpa="3.75",
-                parent_name="Khadak Bahadur Joshi",
-                parent_phone="+977-9848799887",
-                parent_email="khadak.joshi@example.com",
-                parent_occupation="Agriculture & Business",
-                address="Shuklaphanta-5, Garjamani, Kanchanpur",
-                additional_notes="Interested in school football team and computer club.",
-                status="PENDING",
-            )
-            self.stdout.write(self.style.SUCCESS("Sample application created."))
-
-        if not ContactInquiry.objects.exists():
-            ContactInquiry.objects.create(
-                name="Deepak Thapa",
-                email="deepak.thapa@example.com",
-                phone="+977-9812345678",
-                subject="Inquiry regarding Grade 1 School Bus Route & Timings",
-                message="Hello, I would like to inquire about the school transport route coverage around Garjamani and Jhalari for newly enrolled students.",
-                is_read=False,
-            )
-            self.stdout.write(self.style.SUCCESS("Sample inquiry created."))
-
         self.stdout.write(self.style.SUCCESS("[SUCCESS] All database seed operations completed successfully!"))
