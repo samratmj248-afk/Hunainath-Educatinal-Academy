@@ -13,12 +13,18 @@ from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'hunainath_academy.settings')
 
-if (os.getenv('VERCEL') or not os.access(os.path.dirname(os.path.abspath(__file__)), os.W_OK)) and not os.getenv('DATABASE_URL') and not os.path.exists('/tmp/db.sqlite3'):
+if os.getenv('VERCEL') or not os.access(os.path.dirname(os.path.abspath(__file__)), os.W_OK):
     import django
     from django.core.management import call_command
     django.setup()
-    call_command('migrate', interactive=False)
-    call_command('seed_data')
+    try:
+        from core.models import SchoolProfile
+        if not SchoolProfile.objects.exists():
+            call_command('migrate', interactive=False)
+            call_command('seed_data')
+    except Exception:
+        call_command('migrate', interactive=False)
+        call_command('seed_data')
 
 application = get_wsgi_application()
 app = application
