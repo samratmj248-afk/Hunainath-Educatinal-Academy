@@ -131,10 +131,12 @@ DATABASE_URL = os.getenv("DATABASE_URL", _default_sqlite)
 DATABASES = {
     "default": dj_database_url.config(
         default=DATABASE_URL,
-        conn_max_age=600,
+        conn_max_age=0 if os.getenv("VERCEL") else 600,
         conn_health_checks=True,
     )
 }
+if DATABASES["default"].get("ENGINE") == "django.db.backends.postgresql":
+    DATABASES["default"].setdefault("OPTIONS", {})["connect_timeout"] = 5
 
 # ------------------------------------------------------------------------------
 # PASSWORD VALIDATION
