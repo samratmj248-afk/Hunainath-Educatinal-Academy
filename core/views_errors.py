@@ -7,7 +7,10 @@ from core.models import SchoolProfile
 
 
 def get_profile():
-    return SchoolProfile.objects.first()
+    try:
+        return SchoolProfile.objects.first()
+    except Exception:
+        return None
 
 
 def custom_page_not_found(request, exception=None):
