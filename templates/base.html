@@ -43,10 +43,11 @@
         content="{{ meta_description|default:school.tagline|default:'Empowering Minds, Inspiring Futures' }}">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/logo.png">
 
-    <!-- Favicon & PWA App Manifest -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/icons/icon-72x72.png?v=2083.2">
-    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192x192.png?v=2083.2">
-    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/icons/apple-touch-icon.png?v=2083.2">
+    <!-- Favicon & PWA App Manifest (Google Search compliant: multiple of 48px) -->
+    <link rel="shortcut icon" type="image/png" href="/static/images/icons/icon-192x192.png?v=2083.3">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192x192.png?v=2083.3">
+    <link rel="icon" type="image/png" sizes="512x512" href="/static/images/icons/icon-512x512.png?v=2083.3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/icons/apple-touch-icon.png?v=2083.3">
     <link rel="manifest" href="/manifest.json?v=2083.2">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
