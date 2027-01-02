@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% if page_title %}{{ page_title }} | {% endif %}Shree Hunainath Educational Academy{% endblock %}</title>
+    <title>{% block title %}{% if page_title %}{{ page_title }} | {% endif %}HEA - Hunainath Educational Academy: Excellence in Education{% endblock %}</title>
 
     <!-- Meta & SEO Optimization -->
     <meta name="description"
-        content="{% block meta_description %}{{ meta_description|default:school.tagline|default:'Empowering Minds, Inspiring Futures' }} - Shree Hunainath Educational Academy in Garjamuni, Shuklaphanta-07, Kanchanpur, Nepal. Quality foundational education from Early Childhood Development (ECD) through Grade 8 (Basic Level).{% endblock %}">
+        content="{% block meta_description %}{{ meta_description|default:school.tagline|default:'Empowering Minds, Inspiring Futures' }} - HEA - Hunainath Educational Academy in Garjamuni, Shuklaphanta-07, Kanchanpur, Nepal. Quality foundational education from Early Childhood Development (ECD) through Grade 8 (Basic Level).{% endblock %}">
     <meta name="keywords"
-        content="Hunainath Educational Academy, Shree Hunainath Academy, Shuklaphanta school, Garjamuni Kanchanpur, Nepal school admissions, BLE coaching, Sudurpashchim academy, Nursery to Grade 8">
+        content="HEA, Hunainath, Hunainath Educational Academy, Hunainath Academy, HEA - Hunainath Educational Academy, Hunai Nath Educational Academy, Humainath Educational Academy, Sunaynath Educational Academy, Shuklaphanta school, Garjamuni Kanchanpur, Nepal school admissions, BLE coaching, Sudurpashchim academy, Nursery to Grade 8">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="U5Y-rE5OApr_Vg_-206cC8bwLhs64XHlxKa7Kz9IoJc" />
     <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
@@ -27,9 +27,9 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ school.name|default:'Shree Hunainath Educational Academy' }}">
+    <meta property="og:site_name" content="HEA - Hunainath Educational Academy">
     <meta property="og:title"
-        content="{% if page_title %}{{ page_title }} | {% endif %}{{ school.name|default:'Shree Hunainath Educational Academy' }}">
+        content="{% if page_title %}{{ page_title }} | {% endif %}HEA - Hunainath Educational Academy: Excellence in Education">
     <meta property="og:description"
         content="{{ meta_description|default:school.tagline|default:'Empowering Minds, Inspiring Futures' }} - Kanchanpur, Nepal.">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/logo.png">
@@ -38,7 +38,7 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-        content="{% if page_title %}{{ page_title }} | {% endif %}{{ school.name|default:'Shree Hunainath Educational Academy' }}">
+        content="{% if page_title %}{{ page_title }} | {% endif %}HEA - Hunainath Educational Academy: Excellence in Education">
     <meta name="twitter:description"
         content="{{ meta_description|default:school.tagline|default:'Empowering Minds, Inspiring Futures' }}">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/logo.png">
@@ -81,10 +81,18 @@
     {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      "name": "{{ school.name|default:'Shree Hunainath Educational Academy' }}",
-      "alternateName": "{{ school.name_nepali|default:'श्री हुनैनाथ एजुकेशनल एकेडेमी' }}",
+      "name": "HEA - Hunainath Educational Academy",
+      "alternateName": [
+        "Hunainath Educational Academy",
+        "Hunainath",
+        "Hunainath Academy",
+        "Hunai Nath Educational Academy",
+        "Humainath Educational Academy",
+        "Sunaynath Educational Academy",
+        "हुनैनाथ एजुकेशनल एकेडेमी"
+      ],
       "url": "{{ request.scheme }}://{{ request.get_host }}/",
-      "logo": "{{ request.scheme }}://{{ request.get_host }}/static/images/logo.png",
+      "logo": "{{ request.scheme }}://{{ request.get_host }}/static/images/icons/icon-512x512.png",
       "description": "{{ school.tagline|default:'Empowering Minds, Inspiring Futures' }}",
       "address": {
         "@type": "PostalAddress",
