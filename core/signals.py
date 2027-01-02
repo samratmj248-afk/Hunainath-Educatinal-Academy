@@ -4,6 +4,7 @@ Broadcasting web push notifications with audible chime sound to all subscribed d
 whenever updates or additions occur from the admin dashboard.
 """
 
+import os
 import threading
 import logging
 from django.db.models.signals import post_save
@@ -25,8 +26,9 @@ logger = logging.getLogger(__name__)
 
 def async_push_dispatch(title, body, url="/"):
     """
-    Run send_web_push_notification in an isolated background thread so the
-    admin dashboard save operation is never delayed.
+    Dispatch web push notifications immediately.
+    On Vercel serverless, run synchronously so the container does not freeze
+    and terminate the background thread before delivery completes.
     """
     def _target():
         try:
@@ -36,8 +38,11 @@ def async_push_dispatch(title, body, url="/"):
         except Exception as exc:
             logger.error(f"[Signals WebPush Error] Failed to broadcast '{title}': {exc}")
 
-    t = threading.Thread(target=_target, daemon=True)
-    t.start()
+    if os.getenv("VERCEL"):
+        _target()
+    else:
+        t = threading.Thread(target=_target, daemon=True)
+        t.start()
 
 
 @receiver(post_save, sender=Notice)
