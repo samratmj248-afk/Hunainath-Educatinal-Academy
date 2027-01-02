@@ -42,7 +42,7 @@ class SchoolProfile(models.Model):
     whatsapp_number = models.CharField(max_length=50, default="+9779848701283")
 
     # Leadership & Principal
-    principal_name = models.CharField(max_length=150, default="Padam Raj Joshi")
+    principal_name = models.CharField(max_length=150, default="Bishu Dev Bhatt")
     principal_designation = models.CharField(max_length=100, default="Principal & Academic Director")
     principal_message = models.TextField(
         default=(

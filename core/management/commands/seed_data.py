@@ -49,13 +49,13 @@ class Command(BaseCommand):
                 "affiliation": "National Examination Board (NEB) & Ministry of Education, Nepal",
                 "phone": "+977-99-402120",
                 "mobile": "+977-9848712345",
-                "email": "info@hunainath.edu.np",
+                "email": "info@hunainatheducationalacademy.edu.np",
                 "address": "Shuklaphanta Municipality-5, Garjamani, Kanchanpur, Sudurpashchim Province, Nepal",
                 "google_maps_url": "https://maps.google.com/?q=Shuklaphanta+Garjamani+Kanchanpur+Nepal",
                 "facebook_url": "https://www.facebook.com/share/19ytNZhk3i/",
                 "youtube_url": "https://www.youtube.com",
                 "whatsapp_number": "+9779848712345",
-                "principal_name": "Padam Raj Joshi",
+                "principal_name": "Bishu Dev Bhatt",
                 "principal_designation": "Principal & Academic Director",
                 "principal_message": (
                     "Namaste and warm greetings from Shree Hunainath Educational Academy. Since our establishment in "
@@ -203,7 +203,7 @@ class Command(BaseCommand):
         # 5. Faculty Members
         faculty_data = [
             {
-                "name": "Padam Raj Joshi",
+                "name": "Bishu Dev Bhatt",
                 "designation": "Principal & Academic Director",
                 "department": "ADMIN",
                 "qualification": "M.Ed. (Curriculum & Instruction), B.Sc.",

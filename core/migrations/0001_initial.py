@@ -194,7 +194,7 @@ class Migration(migrations.Migration):
                 ('facebook_url', models.URLField(default='https://www.facebook.com/share/19ytNZhk3i/')),
                 ('youtube_url', models.URLField(blank=True, default='https://youtube.com')),
                 ('whatsapp_number', models.CharField(default='+9779848712345', max_length=50)),
-                ('principal_name', models.CharField(default='Padam Raj Joshi', max_length=150)),
+                ('principal_name', models.CharField(default='Bishu Dev Bhatt', max_length=150)),
                 ('principal_designation', models.CharField(default='Principal & Academic Director', max_length=100)),
                 ('principal_message', models.TextField(default="Welcome to Shree Hunainath Educational Academy! We are passionately dedicated to nurturing academic brilliance, moral integrity, creative intellect, and social responsibility in every student. Here in Garjamani, Kanchanpur, we provide modern laboratories, smart classrooms, inspirational educators, and an inclusive learning community where your child's highest potential is unlocked.")),
                 ('principal_photo', models.ImageField(blank=True, null=True, upload_to='leadership/')),
